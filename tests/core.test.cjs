@@ -1,0 +1,11 @@
+const test = require('node:test');
+const assert = require('node:assert/strict');
+const { capacity, attendance } = require('../core.js');
+test('within capacity', () => assert.deepEqual(capacity(15,[4,3,5]),{total:12,remaining:3,excess:0,fits:true}));
+test('at capacity', () => assert.equal(capacity(10,[10]).fits,true));
+test('over capacity', () => assert.deepEqual(capacity(10,[6,5]),{total:11,remaining:0,excess:1,fits:false}));
+test('empty route', () => assert.equal(capacity(10,[]).remaining,10));
+test('invalid counts', () => { for (const v of [-1,1.5,NaN,'3',Infinity]) assert.throws(() => capacity(10,[v])); });
+test('invalid capacity', () => { for (const v of [0,-1,NaN,1001]) assert.throws(() => capacity(v,[])); });
+test('attendance counts', () => assert.deepEqual(attendance(['present','pending','absent','present']),{present:2,absent:1,pending:1}));
+test('invalid attendance', () => assert.throws(() => attendance(['__proto__'])));
